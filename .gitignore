@@ -1,1 +1,24 @@
+# Archivos específicos de Replit
 .replit
+*.replit
+
+# Binarios y ejecutables
+*.exe
+*.out
+*.obj
+*.o
+
+# Archivos temporales de compilación
+/build/
+bin/
+debug/
+release/
+
+# Archivos de caché y configuración local
+*.log
+*.cache
+*.tmp
+
+# Archivos de sistema (Windows / macOS)
+.DS_Store
+Thumbs.db
