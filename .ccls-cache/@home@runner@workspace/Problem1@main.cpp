@@ -2,6 +2,7 @@
 #include <string>
 #include <cctype>
 #include <vector>
+#include <fstream>
 
 using namespace std;
 
@@ -41,19 +42,32 @@ bool isAnagramPrimeBased(const string& s1, const string& s2) {
 }
 
 int main() {
-    string str1, str2;
-
-    cout << "Enter first word: ";
-    cin >> str1;
-
-    cout << "Enter second word: ";
-    cin >> str2;
-
-    if (isAnagramPrimeBased(str1, str2)) {
-        cout << "The strings are anagrams." << endl;
-    } else {
-        cout << "The strings are NOT anagrams." << endl;
+    // Now we will read the test cases from a file instead of manual input
+    ifstream inputFile("testCases.txt"); // Open the file with test cases
+    if (!inputFile.is_open()) { // Handle file open error
+        cerr << "Error: could not open testCases.txt" << endl;
+        return 1;
     }
+
+    int numCases;
+    inputFile >> numCases; // Read number of test cases
+
+    cout << "Number of test cases: " << numCases << endl;
+
+    for (int i = 0; i < numCases; i++) {
+        string str1, str2;
+        inputFile >> str1 >> str2;
+
+        cout << "Case " << i + 1 << ": \"" << str1 << "\" and \"" << str2 << "\" -> ";
+
+        if (isAnagramPrimeBased(str1, str2)) {
+            cout << "The strings are anagrams." << endl;
+        } else {
+            cout << "The strings are NOT anagrams." << endl;
+        }
+    }
+
+    inputFile.close(); // Close file when done
 
     return 0;
 }
